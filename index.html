@@ -1,136 +1,284 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rena Kim | Mechanical Engineer</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      line-height: 1.6;
-      background: #f5f7fa;
-      color: #333;
-    }
-    header {
-      background: #0a192f;
-      color: white;
-      padding: 40px 20px;
-      text-align: center;
-    }
-    section {
-      padding: 40px 20px;
-      max-width: 900px;
-      margin: auto;
-    }
-    h2 {
-      border-bottom: 2px solid #ddd;
-      padding-bottom: 10px;
-    }
-    .card {
-      background: white;
-      padding: 20px;
-      margin: 15px 0;
-      border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-    }
-    a {
-      color: #0077cc;
-      text-decoration: none;
-    }
-    footer {
-      text-align: center;
-      padding: 20px;
-      background: #0a192f;
-      color: white;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rena Kim | Robotics Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0b1220;
+  --card:#111a2e;
+  --accent:#4f8cff;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:Inter,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+  position:fixed; top:0; width:100%;
+  display:flex; justify-content:center; gap:25px;
+  padding:14px;
+  background:rgba(11,18,32,0.7);
+  backdrop-filter:blur(12px);
+  z-index:1000;
+}
+nav a{
+  color:var(--text);
+  text-decoration:none;
+  font-weight:500;
+  transition:0.3s;
+}
+nav a:hover{color:var(--accent);}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+.hero h1{
+  font-size:3.5rem;
+  animation:fadeUp 1s ease forwards;
+}
+.hero p{
+  margin-top:10px;
+  color:var(--muted);
+  animation:fadeUp 1.2s ease forwards;
+}
+.cta{
+  margin-top:25px;
+  padding:12px 20px;
+  background:var(--accent);
+  color:white;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.cta:hover{transform:scale(1.05);}
+
+/* SECTIONS */
+section{
+  max-width:1100px;
+  margin:auto;
+  padding:80px 20px;
+}
+h2{
+  margin-bottom:25px;
+  font-size:1.8rem;
+}
+
+/* PROJECT GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+}
+.card{
+  background:var(--card);
+  border-radius:16px;
+  overflow:hidden;
+  cursor:pointer;
+  transform:translateY(20px);
+  opacity:0;
+  transition:0.4s;
+}
+.card.visible{transform:translateY(0);opacity:1;}
+.card:hover{transform:translateY(-6px);}
+.card img{width:100%;height:180px;object-fit:cover;}
+.card-content{padding:15px;}
+.card-content h3{margin-bottom:6px;}
+.card-content p{color:var(--muted);font-size:0.9rem;}
+
+/* TIMELINE */
+.timeline{
+  border-left:2px solid #24314f;
+  padding-left:20px;
+}
+.item{
+  margin-bottom:30px;
+  opacity:0;
+  transform:translateX(-20px);
+  transition:0.5s;
+}
+.item.visible{opacity:1;transform:translateX(0);}
+.item img{
+  width:100%;margin-top:10px;border-radius:10px;
+}
+
+/* SKILLS */
+.skills span{
+  display:inline-block;
+  background:#1a2742;
+  padding:8px 12px;
+  margin:5px;
+  border-radius:8px;
+  font-size:0.9rem;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+}
+.modal-content{
+  background:var(--card);
+  padding:20px;
+  border-radius:12px;
+  max-width:600px;
+  width:90%;
+}
+.close{
+  float:right;
+  cursor:pointer;
+  font-size:1.2rem;
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+</style>
 </head>
+
 <body>
 
-<header>
-  <h1>Rena Kim</h1>
-  <p>Mechanical Engineering Student | Robotics & Mechatronics</p>
-  <p>
-    <a href="https://www.linkedin.com/in/rena-kim04" target="_blank">LinkedIn</a> |
-    <a href="mailto:rena043069@gmail.com">Email</a>
-  </p>
-</header>
+<nav>
+<a href="#projects">Projects</a>
+<a href="#experience">Experience</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+</nav>
 
-<section>
-  <h2>About Me</h2>
-  <p>I am a Mechanical Engineering student at Stevens Institute of Technology with a strong focus on robotics, mechatronics, and mechanical design. I have hands-on experience in CAD, prototyping, and integrating electromechanical systems through research and academic projects.</p>
+<section class="hero">
+<h1>Rena Kim</h1>
+<p>Mechanical Engineering • Robotics • Mechatronics</p>
+<button class="cta" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View Projects</button>
 </section>
 
-<section>
-  <h2>Education</h2>
-  <div class="card">
-    <h3>Stevens Institute of Technology</h3>
-    <p>B.S. Mechanical Engineering, GPA: 3.8 (Expected May 2027)</p>
-  </div>
-  <div class="card">
-    <h3>KAIST (Study Abroad)</h3>
-    <p>Mechanical Engineering, Fall 2025</p>
-  </div>
+<!-- PROJECTS -->
+<section id="projects">
+<h2>Projects</h2>
+<div class="grid">
+
+<div class="card" onclick="openModal('Claw Machine','Designed a multi-axis robotic claw system with precision control and iterative CAD optimization.','https://via.placeholder.com/800x400')">
+<img src="https://via.placeholder.com/400x200" />
+<div class="card-content">
+<h3>Claw Machine</h3>
+<p>Precision robotic gripper system</p>
+</div>
+</div>
+
+<div class="card" onclick="openModal('Autonomous Robot','Arduino-based robot using LiDAR for obstacle avoidance and navigation.','https://via.placeholder.com/800x400')">
+<img src="https://via.placeholder.com/400x200" />
+<div class="card-content">
+<h3>Autonomous Robot</h3>
+<p>LiDAR navigation system</p>
+</div>
+</div>
+
+</div>
 </section>
 
-<section>
-  <h2>Experience</h2>
-  <div class="card">
-    <h3>Robotic Systems for Health Lab</h3>
-    <p>Undergraduate Researcher (2026–Present)</p>
-    <ul>
-      <li>Developed flexible force sensors using Voltera NOVA printer</li>
-      <li>Reduced hysteresis by 50% through parameter optimization</li>
-      <li>Performed testing and analysis using Python and MATLAB</li>
-    </ul>
-  </div>
+<!-- EXPERIENCE -->
+<section id="experience">
+<h2>Experience</h2>
+<div class="timeline">
 
-  <div class="card">
-    <h3>Wearable Robotic Systems Lab</h3>
-    <p>Undergraduate Researcher (2025)</p>
-    <ul>
-      <li>Designed mechanical systems integrating sensors and actuators</li>
-      <li>Built and tested wearable mechatronic systems</li>
-      <li>Performed soldering and electrical integration</li>
-    </ul>
-  </div>
+<div class="item">
+<h3>Robotic Systems for Health Lab</h3>
+<p>Flexible force sensors using printed electronics (↓ hysteresis 50%)</p>
+<img src="https://via.placeholder.com/700x300" />
+</div>
 
-  <div class="card">
-    <h3>Advanced Robot Manipulators Lab</h3>
-    <p>Undergraduate Researcher (2024–2025)</p>
-    <ul>
-      <li>Optimized underactuated robotic hand design</li>
-      <li>Reduced part count by 25%</li>
-      <li>Improved actuation consistency</li>
-    </ul>
-  </div>
+<div class="item">
+<h3>Wearable Robotics Lab</h3>
+<p>Wearable mechatronic system design + integration</p>
+<img src="https://via.placeholder.com/700x300" />
+</div>
+
+<div class="item">
+<h3>Advanced Robot Manipulators Lab</h3>
+<p>Optimized underactuated robotic hand design (↓ part count 25%)</p>
+<img src="https://via.placeholder.com/700x300" />
+</div>
+
+</div>
 </section>
 
-<section>
-  <h2>Projects</h2>
-  <div class="card">
-    <h3>Claw Machine Prototype</h3>
-    <p>Designed a multi-axis robotic claw system with improved precision and repeatability.</p>
-  </div>
-  <div class="card">
-    <h3>Autonomous Navigation Robot</h3>
-    <p>Built an Arduino-based robot using LiDAR and obstacle avoidance algorithms.</p>
-  </div>
+<!-- SKILLS -->
+<section id="skills">
+<h2>Skills</h2>
+<div class="skills">
+<span>SolidWorks</span>
+<span>ANSYS</span>
+<span>Python</span>
+<span>MATLAB</span>
+<span>Arduino</span>
+<span>Fusion 360</span>
+</div>
 </section>
 
-<section>
-  <h2>Skills</h2>
-  <div class="card">
-    <p><strong>Programming:</strong> C/C++, Python, MATLAB, Java</p>
-    <p><strong>CAD & Tools:</strong> SolidWorks, NX, Fusion 360, ANSYS</p>
-    <p><strong>Technical:</strong> 3D Printing, Soldering, GD&T, Oscilloscope</p>
-  </div>
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact</h2>
+<p>Email: rena043069@gmail.com</p>
+<p><a href="https://www.linkedin.com/in/rena-kim04" target="_blank">LinkedIn</a></p>
 </section>
 
-<footer>
-  <p>© 2026 Rena Kim</p>
-</footer>
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">×</span>
+<h3 id="m-title"></h3>
+<p id="m-desc"></p>
+<img id="m-img" style="width:100%;margin-top:10px;border-radius:10px;" />
+</div>
+</div>
+
+<script>
+// scroll animation
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+});
+document.querySelectorAll('.card,.item').forEach(el=>obs.observe(el));
+
+// modal
+function openModal(title,desc,img){
+  document.getElementById('modal').style.display='flex';
+  document.getElementById('m-title').innerText=title;
+  document.getElementById('m-desc').innerText=desc;
+  document.getElementById('m-img').src=img;
+}
+function closeModal(){
+  document.getElementById('modal').style.display='none';
+}
+window.onclick=(e)=>{
+  if(e.target.id==='modal') closeModal();
+}
+</script>
 
 </body>
 </html>
